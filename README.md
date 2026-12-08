@@ -1,5 +1,43 @@
 # 🏗 HBnB Evolution
 
+A team learning project at Holberton School: an Airbnb-inspired application built progressively from software architecture to a Flask REST API, SQLAlchemy/SQLite persistence, JWT authentication and an HTML/CSS/JavaScript client. This is a local educational demo, not a production-ready booking service.
+
+## Quick start — local demo (Part 4)
+
+Prerequisites: Python 3, Git, a Unix-like terminal (Linux/macOS or WSL), and two free local ports: 5000 and 5500.
+
+```bash
+git clone https://github.com/Antgst-Holberton/holbertonschool-hbnb.git
+cd holbertonschool-hbnb/part4/hbnb
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python run.py
+```
+
+In a second terminal, from the repository root:
+
+```bash
+cd part4
+python3 -m http.server 5500 --bind 127.0.0.1
+```
+
+Open [the web client](http://127.0.0.1:5500/index.html) and inspect the places endpoint with `curl http://127.0.0.1:5000/api/v1/places/`. The initial database may be empty. For a populated demo, stop the API and run `python seed_demo.py` from `part4/hbnb` with its virtual environment active, then restart it. **Warning:** seeding drops and recreates the configured database. Use only a disposable local demo database. Stop both servers with Ctrl+C. Do not expose the Flask debug server publicly.
+
+The commands follow the checked-in entry points and dependency file; they have not been executed during this documentation update.
+
+## Project navigation
+
+- [Part 1 — Architecture and diagrams](part1/README.md)
+- [Part 2 — Business logic and REST API](part2/README.md)
+- [Part 3 — Authentication and database](part3/README.md)
+- [Part 4 — Web client](part4/README.md)
+- [Part 4 — API tests](part4/hbnb/Test/test_hbnb_api.py)
+- [Contributors](part4/AUTHORS)
+
+The original architecture and implementation notes follow below.
+
+
 ---
 
 
@@ -57,11 +95,11 @@ All entities are uniquely identified using **UUID4** and include audit fields (`
 ## 📦 High-Level Package Diagram
 
 <p align="center">
-  <img src="./docs/high_level/High_level_package_diagram_HBNB.png" width="900"/>
+  <img src="./part1/docs/high_level/High_level_package_diagram_HBNB.png" width="900"/>
 </p>
 
 <p align="center">
-  <a href="./docs/high_level/High_level_package_diagram_HBNB.pdf">📄 View Full PDF Version</a>
+  <a href="./part1/docs/high_level/High_level_package_diagram_HBNB.pdf">📄 View Full PDF Version</a>
 </p>
 
 ## 🎯 Purpose
@@ -100,11 +138,11 @@ The Presentation Layer communicates exclusively with the Business Logic Layer th
 ## 📊 Class Diagram
 
 <p align="center">
-  <img src="./docs/class_diagram/Class_diagram_for_business_Logic_Layer_HBNB.png" width="900"/>
+  <img src="./part1/docs/class_diagram/Class_diagram_for_business_Logic_Layer_HBNB.png" width="900"/>
 </p>
 
 <p align="center">
-  <a href="./docs/class_diagram/Class_diagram_for_business_Logic_Layer_HBNB.pdf">📄 View Full PDF Version</a>
+  <a href="./part1/docs/class_diagram/Class_diagram_for_business_Logic_Layer_HBNB.pdf">📄 View Full PDF Version</a>
 </p>
 
 ## 🎯 Purpose
@@ -248,11 +286,11 @@ All multiplicities are enforced at the Business Logic Layer.
 # SD-01 — User Registration (POST `/users`)
 
 <p align="center">
-  <img src="./docs/sequence_diagram/Sequence_SD01_User_Registration.png" width="900"/>
+  <img src="./part1/docs/sequence_diagram/Sequence_SD01_User_Registration.png" width="900"/>
 </p>
 
 <p align="center">
-  <a href="./docs/sequence_diagram/Sequence_SD01_User_Registration.pdf">📄 View Full PDF Version</a>
+  <a href="./part1/docs/sequence_diagram/Sequence_SD01_User_Registration.pdf">📄 View Full PDF Version</a>
 </p>
 
 ### Flow Summary
@@ -268,11 +306,11 @@ All multiplicities are enforced at the Business Logic Layer.
 # SD-02 — Place Creation (POST `/places`)
 
 <p align="center">
-  <img src="./docs/sequence_diagram/Sequence_SD02_Place_Creation.png" width="900"/>
+  <img src="./part1/docs/sequence_diagram/Sequence_SD02_Place_Creation.png" width="900"/>
 </p>
 
 <p align="center">
-  <a href="./docs/sequence_diagram/Sequence_SD02_Place_Creation.pdf">📄 View Full PDF Version</a>
+  <a href="./part1/docs/sequence_diagram/Sequence_SD02_Place_Creation.pdf">📄 View Full PDF Version</a>
 </p>
 
 ### Flow Summary
@@ -288,11 +326,11 @@ All multiplicities are enforced at the Business Logic Layer.
 # SD-03 — Review Submission (POST `/places/{id}/reviews`)
 
 <p align="center">
-  <img src="./docs/sequence_diagram/Sequence_SD03_Review_Submission.png" width="900"/>
+  <img src="./part1/docs/sequence_diagram/Sequence_SD03_Review_Submission.png" width="900"/>
 </p>
 
 <p align="center">
-  <a href="./docs/sequence_diagram/Sequence_SD03_Review_Submission.pdf">📄 View Full PDF Version</a>
+  <a href="./part1/docs/sequence_diagram/Sequence_SD03_Review_Submission.pdf">📄 View Full PDF Version</a>
 </p>
 
 ### Flow Summary
@@ -308,11 +346,11 @@ All multiplicities are enforced at the Business Logic Layer.
 # SD-04 — Fetching Places (GET `/places`)
 
 <p align="center">
-  <img src="./docs/sequence_diagram/Sequence_SD04_Fetching_Places.png" width="900"/>
+  <img src="./part1/docs/sequence_diagram/Sequence_SD04_Fetching_Places.png" width="900"/>
 </p>
 
 <p align="center">
-  <a href="./docs/sequence_diagram/Sequence_SD04_Fetching_Places.pdf">📄 View Full PDF Version</a>
+  <a href="./part1/docs/sequence_diagram/Sequence_SD04_Fetching_Places.pdf">📄 View Full PDF Version</a>
 </p>
 
 ### Flow Summary
